@@ -11,8 +11,9 @@ export const config = {
     user: env.DB_USER ?? "salon",
     password: env.DB_PASSWORD ?? "salon_secret",
     database: env.DB_NAME ?? "salon",
+    // MySQL 8.4 : autorise la récupération de la clé RSA quand la base est locale.
+    allowPublicKeyRetrieval: ["127.0.0.1", "localhost", "::1"].includes(
+      env.DB_HOST ?? "127.0.0.1",
+    ),
   },
-  allowPublicKeyRetrieval: ["127.0.0.1", "localhost", "::1"].includes(
-    env.DB_HOST ?? "127.0.0.1",
-  ),
 };
