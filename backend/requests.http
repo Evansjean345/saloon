@@ -1,0 +1,40 @@
+### Requêtes prêtes à l'emploi (extension VS Code "REST Client" ou IntelliJ HTTP Client)
+@api = http://localhost:3000
+
+### Santé de l'API et de la base
+GET {{api}}/health
+
+### Tous les créneaux à venir
+GET {{api}}/slots
+
+### Créneaux d'un jour précis
+GET {{api}}/slots?date=2026-12-18
+
+### Réserver un créneau
+POST {{api}}/bookings
+Content-Type: application/json
+
+{
+  "name": "Evans Katchi",
+  "email": "evans@example.com",
+  "slotId": 1
+}
+
+### Rejouer la même requête => 409 SLOT_ALREADY_BOOKED
+POST {{api}}/bookings
+Content-Type: application/json
+
+{
+  "name": "Autre client",
+  "email": "autre@example.com",
+  "slotId": 1
+}
+
+### Champs invalides => 400 VALIDATION_ERROR
+POST {{api}}/bookings
+Content-Type: application/json
+
+{ "name": "A", "email": "pas-un-email", "slotId": "abc" }
+
+### Réservations d'un client
+GET {{api}}/bookings?email=evans@example.com
